@@ -1,0 +1,13 @@
+{
+  "name": "codex-subagent",
+  "version": "1.0.0",
+  "description": "主代理与 Codex CLI 子代理分工协作规范：主代理负责思考、设计与独立终审，Codex CLI 负责代码工程、远程集群/GPU 批处理与只读审查，支持并行隔离与精确 session_id 续聊返修。",
+  "author": {
+    "name": "Ruihan Su",
+    "url": "https://github.com/MichaelSou1"
+  },
+  "homepage": "https://github.com/MichaelSou1/skills/tree/main/codex-subagent",
+  "repository": "https://github.com/MichaelSou1/skills",
+  "keywords": ["codex", "subagent", "multi-agent", "delegation", "engineering-workflow", "code-review"],
+  "skills": "./skills"
+}

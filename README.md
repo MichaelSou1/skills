@@ -9,7 +9,7 @@ Personal skills collection for Claude and Codex.
 - GitHub 仓库：`MichaelSou1/skills`
 - 或：`/plugin marketplace add MichaelSou1/skills`
 
-识别所需的清单文件在 `.claude-plugin/marketplace.json`。导入后可安装 `paper-archive`、`paper-reading`、`unpack`、`professor-research`、`write-experiment-plan`、`kml-gpu-usage`、`open-workspace`、`kml-ssh-proxy`、`gpt-progressive-research`、`natural-english-writing` 和 `academic-paper-craft`。
+识别所需的清单文件在 `.claude-plugin/marketplace.json`。导入后可安装 `paper-archive`、`paper-reading`、`unpack`、`professor-research`、`write-experiment-plan`、`kml-gpu-usage`、`open-workspace`、`kml-ssh-proxy`、`gpt-progressive-research`、`natural-english-writing`、`academic-paper-craft` 和 `codex-subagent`。
 
 ## paper-reading（论文精读）
 
@@ -237,3 +237,12 @@ $open-workspace
 - Codex：通过 `$skill-installer` 安装仓库 `MichaelSou1/skills` 中的 `academic-paper-craft/skills/academic-paper-craft`，使用 `$academic-paper-craft` 调用。
 - Claude：`/plugin install academic-paper-craft@michaelsou-skills`。
 - 独立包：[academic-paper-craft 1.0.0 ZIP](https://github.com/MichaelSou1/skills/releases/download/academic-paper-craft-v1.0.0/academic-paper-craft-1.0.0.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `academic-paper-craft/`，直接包含 `SKILL.md` 和 `agents/`。
+
+## codex-subagent（Codex CLI 子代理协作）
+
+面向任意可调用本地 shell 的主代理，规范「主代理负责思考、设计与独立终审 + Codex CLI 子代理负责代码工程、远程集群/GPU 批处理与只读审计」的 5 步闭环协作流程。内置工程/审查 Prompt 模板与纯 Bash 辅助脚本 `scripts/codex-subagent.sh`，支持 `full` / `read-only` 分级沙箱、`--json` 静默落盘、多子代理严格隔离并行，以及按精确 `session_id` 原位续聊返修（绝不猜 `--last`）。
+
+- 主入口：[SKILL.md](codex-subagent/skills/codex-subagent/SKILL.md)。支持用户显式调用与模型自动匹配，无特定宿主依赖。
+- Codex：通过 `$skill-installer` 安装仓库 `MichaelSou1/skills` 中的 `codex-subagent/skills/codex-subagent`，使用 `$codex-subagent` 调用。
+- Claude：`/plugin install codex-subagent@michaelsou-skills`。
+- 独立包：[codex-subagent 1.0.0 ZIP](https://github.com/MichaelSou1/skills/releases/download/codex-subagent-v1.0.0/codex-subagent-1.0.0.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `codex-subagent/`，直接包含 `SKILL.md`、`agents/`、`resources/` 和 `scripts/`。

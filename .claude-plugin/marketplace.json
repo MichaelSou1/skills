@@ -182,6 +182,22 @@
       "skills": [
         "./skills/academic-paper-craft"
       ]
+    },
+    {
+      "name": "codex-subagent",
+      "source": "./codex-subagent",
+      "description": "主代理与 Codex CLI 子代理分工协作规范：主代理负责思考、设计与独立终审，Codex CLI 负责代码工程、远程集群/GPU 批处理与只读审查，支持并行隔离与精确 session_id 续聊返修。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Ruihan Su",
+        "url": "https://github.com/MichaelSou1"
+      },
+      "category": "development",
+      "homepage": "https://github.com/MichaelSou1/skills/tree/main/codex-subagent",
+      "strict": false,
+      "skills": [
+        "./skills/codex-subagent"
+      ]
     }
   ]
 }

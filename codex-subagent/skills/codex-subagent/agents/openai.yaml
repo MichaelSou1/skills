@@ -1,0 +1,6 @@
+interface:
+  display_name: "Codex CLI 子代理协作"
+  short_description: "Delegate coding, pipelines, remote GPU experiments, and read-only audits to Codex CLI subagents"
+  default_prompt: "使用 $codex-subagent 将当前工程实现、实验管线或只读代码审查任务拆解并派发给 Codex CLI 子代理，完成后进行独立验收。"
+policy:
+  allow_implicit_invocation: true
