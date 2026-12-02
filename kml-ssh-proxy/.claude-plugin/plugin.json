@@ -1,7 +1,7 @@
 {
   "name": "kml-ssh-proxy",
-  "version": "1.0.5",
-  "description": "KML SSH 别名与自动代理：新实例独立配置，自动完成浏览器 SSO 与 WebShell 初始化，验证 SSH 和双向文件传输。",
+  "version": "1.0.6",
+  "description": "KML SSH 别名与自动代理：仅在 kml-0901 配置目标实例内网直连免密 SSH、目标实例代理与全部 worker 连接（不再配置 MacBook）。",
   "author": {
     "name": "Ruihan Su",
     "url": "https://github.com/MichaelSou1"

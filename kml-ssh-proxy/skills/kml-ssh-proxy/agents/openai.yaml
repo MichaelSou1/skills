@@ -1,4 +1,4 @@
 interface:
   display_name: "KML 免密 SSH 与代理"
-  short_description: "独立配置 KML SSH、自动 SSO、海外代理及全部 worker 的连接"
-  default_prompt: "使用 $kml-ssh-proxy 处理指定 KML 连接：已有别名连接成功即复用；新实例独立配置，按需自动打开浏览器完成 SSO 和初始化，配置代理并验证全部 worker。"
+  short_description: "在 kml-0901 配置 KML 实例内网直连免密 SSH、海外代理及全部 worker"
+  default_prompt: "使用 $kml-ssh-proxy 处理指定 KML 连接：优先在 kml-0901 复用已有别名；新实例仅在 kml-0901 配置内网直连免密 SSH（不配置 MacBook）、目标海外代理并验证全部 worker。"

@@ -187,14 +187,14 @@ $open-workspace
 
 ## kml-ssh-proxy（KML SSH 别名与代理）
 
-新实例默认独立配置，使用目标实例自己的 KML 入口和隧道。配置请求包含自动打开浏览器、完成 SSO 和 WebShell 初始化的授权，无需重复确认，也不借用其他 KML 机器。已有别名优先直接连接，成功即停止检查；连接失败或重新绑定时，只处理受影响的部分。以 SSH 命令执行和双向文件传输为完成标准。
+以后所有新 KML 实例的免密 SSH 仅在 **`kml-0901`** 上配置内网直连（不再为 MacBook 配置 SSH 别名、本地转发端口或常驻 WebSocket 守护）。已有别名优先在 `kml-0901` 快速复用，成功即停止检查；新建或重新配置时通过现有路径或一次性 WebShell 引导向目标实例注入 `kml-0901` 公钥与确认直连 `sshd`（不往 MacBook 落盘配置），并在目标实例配好海外代理与全部 `worker-N` / `gpuN` 联通。
 
 - 主入口：[SKILL.md](kml-ssh-proxy/skills/kml-ssh-proxy/SKILL.md)。
 - Codex 安装路径：`kml-ssh-proxy/skills/kml-ssh-proxy`。
 - Claude：`/plugin install kml-ssh-proxy@michaelsou-skills`。
-- 配置流程依赖本机已有的 `kml-remote-helper` 与企业 SSO；本仓库不包含该 helper。
-
+- 仓库版本：1.0.6；若需浏览器 SSO 一次性 WebShell 引导，依赖 MacBook 上既有的 `kml-remote-helper` 解析/WebShell 脚本（仅作一次性引导，不在 MacBook 写入 SSH 配置）。
 - KML 代理默认排除 `internal,.internal`，同步 `no_proxy` 与 `NO_PROXY`；保留原有排除项，并提供 curl 直连对照验证。
+- 独立包：[kml-ssh-proxy 1.0.6 ZIP](https://github.com/MichaelSou1/skills/releases/download/kml-ssh-proxy-v1.0.6/kml-ssh-proxy-1.0.6.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `kml-ssh-proxy/`，直接包含 `SKILL.md`、`agents/` 和 `references/`。
 
 
 ## gpt-progressive-research（渐进式与建设性科研推进）
