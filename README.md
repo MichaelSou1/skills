@@ -152,24 +152,24 @@ $kml-gpu-usage 检查本次 KML 资源，定位训练瓶颈并实施任务范围
 
 ## open-workspace（开辟新工作区）
 
-仅用户手动调用，为论文复现或新研究想法建立本机工作区、通用 `AGENTS.md` 与私有 GitHub 仓库。生成的 `AGENTS.md` 要求每个可验收工作包通过必要检查后，及时、自主提交并推送 GitHub；指定远端服务器时同时同步服务器，不等待用户另行提醒。它还明确要求用 conda 管理项目环境依赖；GPU 服务器空间足够时，每次训练与评测必须持久化保留所有可保存的信息，包括完整 rollout 和 judge 评分详情（若有）。指定远端服务器时，部署仓库、探查实际 GPU/worker 资源、配置该仓库专属的读写 deploy key，并核对本机、GitHub 与服务器同步。KML 采用共享盘项目路径，GPU 使用交由 `kml-gpu-usage`。远端为 KML 时，新 AGENTS 会记录共享占卡路径、本实例状态、停止与补位启动授权，以及逐卡预约、每项独立任务各自释放、先结束且无后续任务的卡立即占卡补位的流程，不等待整批结束；工作区初始化仅查询已有状态。
+仅用户手动调用，为论文复现或新研究想法建立工作区、通用 `AGENTS.md` 与私有 GitHub 仓库。支持以持久无 GPU 开发机（如 `kml-0901`）为主控、与动态 GPU 实例共享 Ceph 目录的 KML 工作流（个人笔记本退出同步清单，长任务持久化在服务器端，共享工作区仅核对 `HEAD` 与 GitHub `main` 一致并强制 GPU 运行期禁止并发改代码/切分支），也兼容独立远端三端同步与纯单机模式。生成的 `AGENTS.md` 保留 conda 环境强制要求、完整 rollout 与 judge 评分详情持久化、GPU/API 默认自主授权、长任务定时轮询、评测状态汇报、脚本参数命令行化，以及第 4 节动态 GPU 实例登记模板与 `docs/resources/` 索引、KML 代理与逐卡 `idle-job`（开发机严禁执行 `idle-job`）。
 
 - 主入口：[SKILL.md](open-workspace/skills/open-workspace/SKILL.md)。
 - Codex 安装路径：`open-workspace/skills/open-workspace`；安装后手动调用 `$open-workspace`。
 - Claude：`/plugin install open-workspace@michaelsou-skills`，然后手动调用 `/open-workspace:open-workspace`。
 - 两端禁止模型自动调用：Codex `policy.allow_implicit_invocation: false`；Claude `disable-model-invocation: true`。
-- 仓库版本：1.0.14，要求所有脚本的参数配置在使用时通过命令行参数传入，不得写死在脚本中。
-- 独立包：[open-workspace 1.0.14 ZIP](https://github.com/MichaelSou1/skills/releases/download/open-workspace-v1.0.14/open-workspace-1.0.14.zip)。ZIP 根目录为 `open-workspace/`，直接包含 `SKILL.md`、`agents/`、`assets/` 和 `references/`。
+- 仓库版本：1.0.15，更新 `AGENTS.md` 模板与部署流程以适配持久无 GPU 开发机共享目录（`kml-0901`）、动态 GPU 实例模板 + `docs/resources/` 索引，以及独享开发机本机 `gh` 与共享 `deploy key` 隔离。
+- 独立包：[open-workspace 1.0.15 ZIP](https://github.com/MichaelSou1/skills/releases/download/open-workspace-v1.0.15/open-workspace-1.0.15.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `open-workspace/`，直接包含 `SKILL.md`、`agents/`、`assets/` 和 `references/`。
 
 调用示例：
 
 ```text
 $open-workspace
 为刚讨论的论文复现建立工作区，项目名 my-reproduction。
-远端服务器：ssh my-server。
+开发机：kml-0901（共享 KML Ceph）；当前暂未绑定 GPU 实例 / 或 GPU 实例：ssh kml-1200。
 ```
 
-省略服务器时只建立本机与 GitHub 两端；本技能不因讨论论文或 idea 自行触发，也不在开工作区时自动安装训练环境、下载数据或启动实验。
+省略服务器时只建立工作区与 GitHub 两端；本技能不因讨论论文或 idea 自行触发，也不在开工作区时自动安装训练环境、下载数据或启动实验。
 
 
 ## paper-archive（论文归档）
