@@ -1,4 +1,4 @@
 interface:
   display_name: "KML 免密 SSH 与代理"
-  short_description: "在 kml-0901 配置 KML 实例内网直连免密 SSH、海外代理及全部 worker"
-  default_prompt: "使用 $kml-ssh-proxy 处理指定 KML 连接：优先在 kml-0901 复用已有别名；新实例仅在 kml-0901 配置内网直连免密 SSH（不配置 MacBook）、目标海外代理并验证全部 worker。"
+  short_description: "在 Mac 和 kml-0901 配置 KML 免密 SSH、海外代理及 worker"
+  default_prompt: "使用 $kml-ssh-proxy 处理指定 KML 连接。优先复用已有别名。新实例在 kml-0901 配内网直连，在 Mac 配同名 ProxyJump kml-0901 别名，两端使用各自的密钥。配置目标代理并验证 launcher 到全部 worker。"
