@@ -74,20 +74,20 @@ description: >-
   ```
 
 常用可选参数（均可通过脚本透传，或直接用下方等价裸命令）：
-- `--model <slug>`（默认 `gpt-6.2-astra`，按用户最新指定或本机可用模型调整）
-- `--effort <level>`（默认 `high`）
+- `--model <slug>`（默认 `gpt-6.2-sol`，按用户最新指定或本机可用模型调整）
+- `--effort <level>`（默认 `xhigh`）
 - `--isolate`（附加 `--ignore-user-config`，纯本地且不依赖桌面端 MCP/自定义 provider 时可加速启动）
 - `--schema <schema.json>`（附加 `--output-schema`，强制最终交付遵循 JSON Schema）
 
 若无需辅助脚本，也可直接调用等价的原生 `codex exec` 命令：
 ```bash
 # 工程 / 远程 GPU 任务
-codex exec -m gpt-6.2-astra -c model_reasoning_effort="high" -c approval_policy="never" \
+codex exec -m gpt-6.2-sol -c model_reasoning_effort="xhigh" -c approval_policy="never" \
   -c sandbox_mode="danger-full-access" -C <workdir> --json \
   -o <out_dir>/<name>.last.md - < <prompt_file> > <out_dir>/<name>.events.jsonl 2>&1
 
 # 只读审查任务
-codex exec -m gpt-6.2-astra -c model_reasoning_effort="high" -c approval_policy="never" \
+codex exec -m gpt-6.2-sol -c model_reasoning_effort="xhigh" -c approval_policy="never" \
   -s read-only -C <workdir> --json \
   -o <out_dir>/<name>.last.md - < <prompt_file> > <out_dir>/<name>.events.jsonl 2>&1
 ```

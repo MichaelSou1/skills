@@ -243,6 +243,7 @@ $open-workspace
 面向任意可调用本地 shell 的主代理，规范「主代理负责思考、设计与独立终审 + Codex CLI 子代理负责代码工程、远程集群/GPU 批处理与只读审计」的 5 步闭环协作流程。内置工程/审查 Prompt 模板与纯 Bash 辅助脚本 `scripts/codex-subagent.sh`，支持 `full` / `read-only` 分级沙箱、`--json` 静默落盘、多子代理严格隔离并行，以及按精确 `session_id` 原位续聊返修（绝不猜 `--last`）。
 
 - 主入口：[SKILL.md](codex-subagent/skills/codex-subagent/SKILL.md)。支持用户显式调用与模型自动匹配，无特定宿主依赖。
+- 默认调用模型为 `gpt-6.2-sol`，推理强度为 `xhigh`；`dispatch` 与 `resume` 均使用此默认值，可通过 `--model` / `--effort` 或 `CODEX_SUBAGENT_MODEL` / `CODEX_SUBAGENT_EFFORT` 覆盖。
 - Codex：通过 `$skill-installer` 安装仓库 `MichaelSou1/skills` 中的 `codex-subagent/skills/codex-subagent`，使用 `$codex-subagent` 调用。
 - Claude：`/plugin install codex-subagent@michaelsou-skills`。
-- 独立包：[codex-subagent 1.0.0 ZIP](https://github.com/MichaelSou1/skills/releases/download/codex-subagent-v1.0.0/codex-subagent-1.0.0.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `codex-subagent/`，直接包含 `SKILL.md`、`agents/`、`resources/` 和 `scripts/`。
+- 独立包：[codex-subagent 1.0.1 ZIP](https://github.com/MichaelSou1/skills/releases/download/codex-subagent-v1.0.1/codex-subagent-1.0.1.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `codex-subagent/`，直接包含 `SKILL.md`、`agents/`、`resources/` 和 `scripts/`。

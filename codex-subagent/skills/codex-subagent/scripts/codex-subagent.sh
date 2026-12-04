@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DEFAULT_MODEL="${CODEX_SUBAGENT_MODEL:-gpt-6.2-astra}"
-DEFAULT_EFFORT="${CODEX_SUBAGENT_EFFORT:-high}"
+DEFAULT_MODEL="${CODEX_SUBAGENT_MODEL:-gpt-6.2-sol}"
+DEFAULT_EFFORT="${CODEX_SUBAGENT_EFFORT:-xhigh}"
 
 usage() {
   cat <<'EOF'
@@ -14,8 +14,8 @@ Usage:
 
 Common options:
   --mode <full|read-only>   Sandbox mode (default: full -> danger-full-access)
-  --model <slug>            Codex model slug (default: gpt-6.2-astra)
-  --effort <level>          model_reasoning_effort (default: high)
+  --model <slug>            Codex model slug (default: gpt-6.2-sol)
+  --effort <level>          model_reasoning_effort (default: xhigh)
   --isolate                 Pass --ignore-user-config for lightweight local runs
   --schema <file>           Pass --output-schema <file>
   --session-id <uuid>       Explicit session_id for resume (overrides <name>.session_id)
