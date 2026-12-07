@@ -9,7 +9,7 @@ Personal skills collection for Claude and Codex.
 - GitHub 仓库：`MichaelSou1/skills`
 - 或：`/plugin marketplace add MichaelSou1/skills`
 
-识别所需的清单文件在 `.claude-plugin/marketplace.json`。导入后可安装 `paper-archive`、`paper-reading`、`unpack`、`professor-research`、`write-experiment-plan`、`kml-gpu-usage`、`open-workspace`、`kml-ssh-proxy`、`gpt-progressive-research`、`natural-english-writing`、`academic-paper-craft` 和 `codex-subagent`。
+识别所需的清单文件在 `.claude-plugin/marketplace.json`。导入后可安装 `paper-archive`、`paper-reading`、`unpack`、`professor-research`、`write-experiment-plan`、`kml-gpu-usage`、`open-workspace`、`kml-ssh-proxy`、`gpt-progressive-research`、`natural-english-writing`、`academic-paper-craft`、`codex-subagent` 和 `paper-storytelling`。
 
 ## paper-reading（论文精读）
 
@@ -247,3 +247,12 @@ $open-workspace
 - Codex：通过 `$skill-installer` 安装仓库 `MichaelSou1/skills` 中的 `codex-subagent/skills/codex-subagent`，使用 `$codex-subagent` 调用。
 - Claude：`/plugin install codex-subagent@michaelsou-skills`。
 - 独立包：[codex-subagent 1.0.1 ZIP](https://github.com/MichaelSou1/skills/releases/download/codex-subagent-v1.0.1/codex-subagent-1.0.1.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `codex-subagent/`，直接包含 `SKILL.md`、`agents/`、`resources/` 和 `scripts/`。
+
+## paper-storytelling（AI 论文故事线与手术刀精修）
+
+面向 AI/ML 顶会论文（NeurIPS、ICLR、ICML、CVPR、ACL 等）的故事线重构与局部精修规范。提炼自近年顶会获奖论文叙事范式，涵盖“先射箭再画靶”证据驱动立意、删模块测试（高层认知矛盾替代底层细节堆砌）、四大顶会故事原型（侦探破案/拆解常识/解耦升华/范式升维）、跨章节起承转合节奏诊断，以及针对成熟草稿的“手术刀式修改”（禁止大段重写）。
+
+- 主入口：[SKILL.md](paper-storytelling/skills/paper-storytelling/SKILL.md)。支持用户显式调用与模型自动匹配。
+- Codex：通过 `$skill-installer` 安装仓库 `MichaelSou1/skills` 中的 `paper-storytelling/skills/paper-storytelling`，使用 `$paper-storytelling` 调用。
+- Claude：`/plugin install paper-storytelling@michaelsou-skills`。
+- 独立包：[paper-storytelling 1.0.0 ZIP](https://github.com/MichaelSou1/skills/releases/download/paper-storytelling-v1.0.0/paper-storytelling-1.0.0.zip)，同一 Release 提供 SHA256。ZIP 根目录为 `paper-storytelling/`，直接包含 `SKILL.md` 和 `agents/`。

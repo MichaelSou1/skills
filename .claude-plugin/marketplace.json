@@ -198,6 +198,22 @@
       "skills": [
         "./skills/codex-subagent"
       ]
+    },
+    {
+      "name": "paper-storytelling",
+      "source": "./paper-storytelling",
+      "description": "AI/ML 论文故事线重构与手术刀式精修：先射箭再画靶提炼高层认知矛盾、编排起承转合节奏、对成熟草稿做最小改动局部精修。支持用户显式调用与模型自动匹配。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Ruihan Su",
+        "url": "https://github.com/MichaelSou1"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/MichaelSou1/skills/tree/main/paper-storytelling",
+      "strict": false,
+      "skills": [
+        "./skills/paper-storytelling"
+      ]
     }
   ]
 }
