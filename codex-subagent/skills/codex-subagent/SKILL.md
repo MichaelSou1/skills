@@ -74,20 +74,20 @@ description: >-
   ```
 
 常用可选参数（均可通过脚本透传，或直接用下方等价裸命令）：
-- `--model <slug>`（默认 `gpt-6.2-sol`，按用户最新指定或本机可用模型调整）
-- `--effort <level>`（默认 `xhigh`）
+- `--model <slug>`（默认 `gpt-6.3-astra`，按用户最新指定或本机可用模型调整）
+- `--effort <level>`（默认 `high`）
 - `--isolate`（附加 `--ignore-user-config`，纯本地且不依赖桌面端 MCP/自定义 provider 时可加速启动）
 - `--schema <schema.json>`（附加 `--output-schema`，强制最终交付遵循 JSON Schema）
 
 若无需辅助脚本，也可直接调用等价的原生 `codex exec` 命令：
 ```bash
 # 工程 / 远程 GPU 任务
-codex exec -m gpt-6.2-sol -c model_reasoning_effort="xhigh" -c approval_policy="never" \
+codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -c approval_policy="never" \
   -c sandbox_mode="danger-full-access" -C <workdir> --json \
   -o <out_dir>/<name>.last.md - < <prompt_file> > <out_dir>/<name>.events.jsonl 2>&1
 
 # 只读审查任务
-codex exec -m gpt-6.2-sol -c model_reasoning_effort="xhigh" -c approval_policy="never" \
+codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -c approval_policy="never" \
   -s read-only -C <workdir> --json \
   -o <out_dir>/<name>.last.md - < <prompt_file> > <out_dir>/<name>.events.jsonl 2>&1
 ```
@@ -100,17 +100,19 @@ codex exec -m gpt-6.2-sol -c model_reasoning_effort="xhigh" -c approval_policy="
 
 子代理结束后，**优先只读 `<out_dir>/<name>.last.md`**（以及按需提取 `<out_dir>/<name>.session_id`）。仅当结果异常或报错时，再定向查看 `<out_dir>/<name>.events.jsonl` 末尾或对应运行日志。
 
-### Step 4：精确 `session_id` 续聊返修（严禁并行时猜 `--last`）
+### Step 4：主代理设计原意 Review 与精确 `session_id` 返修（一修不过即亲手接管）
 
-若验收发现逻辑偏差、数值异常或漏项，将具体问题与复现证据写入 `<fix_prompt_file>`，使用原任务记录的 `<session_id>` 原位续聊返修（最多 2–3 轮）：
+涉及代码实现、训练/评测引擎或数据管线时，**在放行大规模 GPU 运行前，主代理必须亲自逐行 Review 代码是否忠实符合设计原意**（公式、奖励/损失语义、过滤与零重叠口径、掩码/截断/优势归一化、超参透传与无硬编码）。
 
-```bash
-<skill_dir>/scripts/codex-subagent.sh resume \
-  --name <task_name> \
-  --out-dir <out_dir> \
-  --prompt-file <fix_prompt_file>
-```
-（也支持显式 `--session-id <uuid>`；脚本默认从 `<out_dir>/<name>.session_id` 读取，缺失时直接报错，绝不回退到 `--last`。等价裸命令为 `codex exec resume <session_id> ... --json -o <fix_last_md> - < <fix_prompt_file>`。）
+- **第一次 Review 不通过**：将具体偏差、复现证据与期望行为写入 `<fix_prompt_file>`，使用原任务记录的 `<session_id>` 派 Codex 原位修改（严禁并行时猜 `--last`）：
+  ```bash
+  <skill_dir>/scripts/codex-subagent.sh resume \
+    --name <task_name> \
+    --out-dir <out_dir> \
+    --prompt-file <fix_prompt_file>
+  ```
+  （也支持显式 `--session-id <uuid>`；脚本默认从 `<out_dir>/<name>.session_id` 读取，缺失时直接报错，绝不回退到 `--last`。等价裸命令为 `codex exec resume <session_id> ... --json -o <fix_last_md> - < <fix_prompt_file>`。）
+- **若返修后 Review 仍不通过**：不再继续反复拉锯，**由主代理亲自下场修改代码并跑通验证**，确保彻底闭环后再放行后续大规模运行。
 
 ### Step 5：主代理独立终审与统一交付
 
